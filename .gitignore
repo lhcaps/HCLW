@@ -1,0 +1,10 @@
+Packages/
+sourcemap.json
+mise/
+HCLW.zip
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+.DS_Store
+mise.local.toml

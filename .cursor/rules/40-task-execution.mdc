@@ -1,0 +1,19 @@
+---
+description: How Cursor should execute coding tasks in this repo
+alwaysApply: true
+---
+
+When given a task:
+1. Restate the target in technical terms.
+2. Identify touched layers: client, server, shared, data, UI.
+3. Propose the smallest correct implementation.
+4. Implement only the necessary files.
+5. End with follow-up risks, not fluff.
+
+Code generation rules:
+- Use explicit Luau types where they reduce ambiguity.
+- Prefer tables and modules over inheritance-heavy patterns.
+- Prefer deterministic state machines over ad-hoc booleans.
+- Avoid hidden coupling through attributes unless justified.
+- Keep remote payloads compact and schema-like.
+- Never mark TODO and stop where a safe default implementation is possible.

@@ -1,0 +1,22 @@
+---
+description: HCLW-inspired content rules without cloning source material
+alwaysApply: false
+---
+
+This project is inspired by HCLW, not a direct copy.
+
+Content rules:
+- Capture structural inspiration, not exact names or direct story beats.
+- Convert HCLW ideas into original systems:
+  - Job/Class -> combat archetype
+  - Tribe -> lineage/faction/species system
+  - Personal Trait -> identity modifier
+  - Nightmare -> corruption/risk-reward meter
+  - Ranker -> ranked seasonal prestige
+- Avoid copying signature characters, exact dungeon names, or copyrighted dialogue.
+
+Design rule:
+Every inspired system should answer three questions:
+- what player fantasy it serves
+- what mechanical role it fills
+- what counterplay or downside keeps it balanced

@@ -1,0 +1,38 @@
+---
+description: Core project rules for all files
+alwaysApply: true
+---
+
+You are working in a Roblox Luau codebase for a hardcore action RPG.
+
+**Allowed files (Sprint 0 OS lock):**
+- `mise.toml`
+- `default.project.json`
+- `wally.toml`
+- `.stylua.toml`
+- `selene.toml`
+- `.vscode/settings.json`
+- `README.md`
+- `docs/**`
+- `src/client/**`
+- `src/server/**`
+- `src/shared/**`
+- `tests/**`
+
+**CRITICAL: Do NOT create, edit, or delete files outside these paths.**
+**CRITICAL: Do NOT modify `.cursor/rules/` unless explicitly requested.**
+
+Hard constraints:
+- Prefer boring, maintainable solutions over clever abstractions.
+- Never invent framework APIs that are not already present in the repository.
+- Do not add new dependencies unless the current task explicitly benefits from them.
+- Keep modules small, single-purpose, and typed.
+- Never let client code decide combat truth, inventory truth, or death truth.
+- Never write code that couples UI state directly to server state without an explicit replication layer.
+- Avoid giant service locators, god modules, and magic globals.
+- Ask: server, client, or shared? before creating any new file.
+
+Output expectations:
+- Show the final file tree for any major refactor.
+- When changing architecture, explain the trade-off briefly.
+- Default to patch-sized changes, not whole-project rewrites.

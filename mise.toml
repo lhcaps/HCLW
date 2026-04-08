@@ -1,0 +1,34 @@
+[tools]
+"ubi:rojo-rbx/rojo" = "7.6.0"
+"ubi:UpliftGames/wally" = "0.3.2"
+"ubi:JohnnyMorganz/luau-lsp" = "1.56.1"
+"ubi:JohnnyMorganz/StyLua" = "2.3.1"
+"ubi:Kampfkarren/selene" = "0.29.0"
+"ubi:lune-org/lune" = "0.10.4"
+
+[env]
+ROJO_PROJECT = "default.project.json"
+
+[tasks.install]
+description = "Install Roblox packages"
+run = "wally install"
+
+[tasks.serve]
+description = "Start Rojo sync server"
+run = "rojo serve default.project.json"
+
+[tasks.sourcemap]
+description = "Generate sourcemap for luau-lsp"
+run = "rojo sourcemap default.project.json --output sourcemap.json"
+
+[tasks.format]
+description = "Format Luau source"
+run = "stylua src tests"
+
+[tasks.lint]
+description = "Lint Luau source"
+run = "selene --allow-warnings src"
+
+[tasks.test]
+description = "Run repo OS and workflow smoke checks"
+run = "powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-repo-checks.ps1"

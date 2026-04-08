@@ -1,0 +1,32 @@
+---
+description: Architecture rules for src/server, src/client, src/shared
+globs:
+  - src/**/*.luau
+  - src/**/*.lua
+alwaysApply: false
+---
+
+Architecture boundaries:
+- `src/server`: authoritative simulation, persistence, matchmaking, anti-cheat, NPC AI.
+- `src/client`: input buffering, local prediction, camera, VFX, SFX, HUD, menus.
+- `src/shared`: pure utilities, immutable config, protocol types, stat formulas, enums.
+
+Never do the following:
+- require server modules from client paths
+- perform DataStore access outside server modules
+- put side effects into shared formula/config modules
+- put UI creation into gameplay simulation modules
+
+Preferred file naming:
+- `SomethingService.server.luau`
+- `SomethingController.client.luau`
+- `SomethingTypes.luau`
+- `SomethingConfig.luau`
+- `SomethingUtils.luau`
+
+Every new combat-related module should define:
+- purpose
+- owner side (server/client/shared)
+- inputs
+- outputs
+- failure mode

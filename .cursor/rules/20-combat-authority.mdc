@@ -1,0 +1,29 @@
+---
+description: Combat netcode, parry, posture, and death rules
+alwaysApply: false
+---
+
+Combat rules for this project:
+- The client may predict animations and local feedback.
+- The server decides hit validity, parry success, posture damage, stun, HP loss, and death.
+- All combat inputs must be sequence-numbered.
+- All server decisions must be reproducible from explicit state.
+- Use timestamps carefully; never trust raw client time without reconciliation.
+
+Parry rules:
+- Parry is a narrow time window, not a toggle shield.
+- Parry success is checked against authoritative attack timing.
+- Missed parry may flow into block only if the design explicitly allows it.
+- Do not encode parry logic inside animation-only code.
+
+Permadeath rules:
+- Death persistence must be atomic from the server point of view.
+- Disconnects during downed/death-pending states must resolve in favor of integrity, not player convenience.
+- Never let client reconnect clear death flags.
+
+When asked to implement combat features, prefer this order:
+1. state model
+2. protocol schema
+3. server simulation
+4. client prediction
+5. visual polish
