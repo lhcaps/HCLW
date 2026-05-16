@@ -23,14 +23,20 @@ HCLW/
 |   |   |-- Data/
 |   |   |-- Dungeon/
 |   |   |-- Matchmaking/
+|   |   |-- Persistence/
+|   |   |-- Progression/
 |   |   |-- Services/
 |   |   `-- Systems/
 |   `-- shared/
 |       |-- Combat/
 |       |-- Config/
+|       |-- Dungeon/
 |       |-- Enums/
+|       |-- Matchmaking/
 |       |-- Net/
+|       |-- Persistence/
 |       |-- Protocol/
+|       |-- Progression/
 |       |-- Types/
 |       `-- Utils/
 |-- tests/
@@ -54,6 +60,7 @@ Authoritative simulation only:
 - movement legality
 - future persistence and session truth
 - future matchmaking and dungeon authority
+- progression assembly, corruption, and death orchestration
 
 ### `src/client`
 
@@ -79,24 +86,25 @@ No side effects belong in shared modules.
 
 These folders exist on purpose but are not approved for content scaling yet:
 
-- `src/server/Data`
-- `src/server/Dungeon`
-- `src/server/Matchmaking`
 - `src/client/Camera`
 - `src/client/Combat`
 - `src/client/Input`
 - `src/client/UI`
 
-W0 keeps the tree ready. W1 decides what is `Keep`, `Keep+Expand`, `Rewrite`,
-`Replace`, or `Legacy`.
+`src/server/Data`, `src/server/Persistence`, `src/server/Matchmaking`,
+`src/server/Dungeon`, `src/server/Progression`, `src/shared/Persistence`,
+`src/shared/Progression`, `src/shared/Matchmaking`, and `src/shared/Dungeon`
+now contain blueprint-aligned service and schema shells. They are approved for
+kernel and systems work, not broad content scale.
 
 ## Naming Rules
 
 | Type | Pattern | Example |
 |------|---------|---------|
-| Server service | `SomethingService.server.luau` | `CombatService.server.luau` |
-| Server system | `SomethingSystem.server.luau` or state machine suffix | `PostureSystem.server.luau` |
-| Client controller | `SomethingController.client.luau` | `MovementController.client.luau` |
+| Server bootstrap | `Something.server.luau` | `Bootstrap.server.luau` |
+| Server service/system module | `Something.luau` | `CombatService.luau` |
+| Client bootstrap | `Something.client.luau` | `ClientBootstrap.client.luau` |
+| Client controller module | `Something.luau` | `MovementController.luau` |
 | Shared config | `SomethingConfig.luau` | `MovementConfig.luau` |
 | Shared types | `SomethingTypes.luau` | `CombatTypes.luau` |
 | Specs | `*.spec.luau` | `Parry.spec.luau` |

@@ -42,15 +42,23 @@ end
 
 -- Generate a simple unique ID
 function Utils.generateId(): string
-    return string.format('%08x', math.random(1, 0xFFFFFFFF))
-        .. '-'
-        .. string.format('%04x', math.random(1, 0xFFFF))
-        .. '-'
-        .. string.format('%04x', math.random(1, 0xFFFF))
-        .. '-'
-        .. string.format('%04x', math.random(1, 0xFFFF))
-        .. '-'
-        .. string.format('%012x', math.random(1, 0xFFFFFFFFFFFF))
+    local part1 = string.format('%04x%04x', math.random(0, 0xFFFF), math.random(0, 0xFFFF))
+    local part2 = string.format('%04x', math.random(0, 0xFFFF))
+    local part3 = string.format('%04x', math.random(0, 0xFFFF))
+    local part4 = string.format('%04x', math.random(0, 0xFFFF))
+    local part5 = string.format(
+        '%04x%04x%04x',
+        math.random(0, 0xFFFF),
+        math.random(0, 0xFFFF),
+        math.random(0, 0xFFFF)
+    )
+
+    return string.format('%s-%s-%s-%s-%s', part1, part2, part3, part4, part5)
+end
+
+function Utils.generateCorrelationId(prefix: string?): string
+    local safePrefix = prefix or 'evt'
+    return string.format('%s-%s', safePrefix, Utils.generateId())
 end
 
 -- Check if timestamp is within window
@@ -60,6 +68,20 @@ function Utils.isWithinWindow(
     windowSeconds: number
 ): boolean
     return math.abs(currentTime - eventTime) <= windowSeconds
+end
+
+function Utils.shallowCopy<T>(source: T): T
+    local target = table.clone(source :: any)
+    return target :: any
+end
+
+function Utils.tableContains(list: { any }, target: any): boolean
+    for _, value in ipairs(list) do
+        if value == target then
+            return true
+        end
+    end
+    return false
 end
 
 return Utils

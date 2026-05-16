@@ -1,2 +1,4 @@
--- Server dungeon systems placeholder.
-return {}
+return {
+    DungeonService = require(script.DungeonService),
+    BossEncounter = require(script.BossEncounter),
+}

@@ -1,60 +1,54 @@
 --[[
-	Network protocol definitions.
-	These define the schema for all RemoteEvents and RemoteFunctions.
+    Protocol contracts grouped by subsystem.
 ]]
 
-export type CombatAttackRequest = {
-    targetId: string,
-    attackIndex: number,
-    comboStep: number,
-    timestamp: number,
+export type TraceEnvelope = {
+    correlationId: string,
+    sequenceNumber: number,
+    clientTimestamp: number,
+    serverTimestamp: number?,
 }
 
-export type CombatAttackResponse = {
+export type CombatIntent = TraceEnvelope & {
+    actorId: string,
+    inputType: string,
+    actionId: string?,
+    targetId: string?,
+    sourceState: string?,
+}
+
+export type PersistenceRequest = TraceEnvelope & {
+    playerId: string,
+    operation: 'load' | 'save' | 'flush' | 'archive',
+    data: { [string]: any }?,
+}
+
+export type PersistenceResponse = {
     success: boolean,
-    hitResult: string,
-    damage: number,
-    postureDamage: number,
-}
-
-export type ParryAttemptRequest = {
-    attackerId: string,
+    error: string?,
     timestamp: number,
-}
-
-export type ParryAttemptResponse = {
-    success: boolean,
-    parried: boolean,
-    windowUsed: number,
-}
-
-export type PlayerDataSync = {
-    sessionId: string,
-    data: { [string]: any },
     version: number,
+    correlationId: string?,
 }
 
-export type DungeonJoinRequest = {
-    dungeonId: string,
+export type QueueTicketRequest = {
+    queueId: string,
+    playerId: string,
+    partyId: string?,
+    region: string,
+}
+
+export type QueueTicketResponse = {
+    accepted: boolean,
+    ticketId: string?,
+    reason: string?,
+    expiresAt: number?,
 }
 
 export type DungeonJoinResponse = {
-    instanceId: string,
+    instanceId: string?,
     success: boolean,
     error: string?,
-}
-
-export type SaveDataRequest = {
-    playerId: string,
-    operation: string,
-    data: { [string]: any },
-}
-
-export type SaveDataResponse = {
-    success: boolean,
-    error: string?,
-    timestamp: number,
-    version: number,
 }
 
 return nil

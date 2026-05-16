@@ -12,11 +12,13 @@ function TestUtils.createMockPlayerData()
         level = 1,
         experience = 0,
         lineageId = 'human',
-        classId = 'warrior',
+        classId = 'vanguard',
         weaponId = 'sword_basic',
         vitality = 120,
         armor = 10,
         attackPower = 18,
+        posture = 120,
+        corruption = 0,
         inventory = {},
     }
 end

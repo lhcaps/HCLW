@@ -1,28 +1,29 @@
 --[[
-	Core enumerations for HCLW.
-	Use these for all type-safe comparisons.
+    Core enumerations for HCLW.
 ]]
 
 local Enums = {
-    -- Combat outcomes
     HitResult = {
         None = 'none',
-        Hit = 'hit',
-        Parried = 'parried',
-        Blocked = 'blocked',
-        Missed = 'missed',
-        Dodged = 'dodged',
+        PerfectParry = 'perfect_parry',
+        Parry = 'parry',
+        Block = 'block',
+        Hit = 'hit_taken',
+        Dodged = 'clean_evade',
+        GuardBreak = 'guard_break',
+        Stagger = 'stagger',
     },
 
-    -- Character states
     CharacterState = {
         Alive = 'alive',
+        Downed = 'downed',
+        DeathPending = 'death_pending',
         Dead = 'dead',
+        Archived = 'archived',
         Staggered = 'staggered',
-        Parried = 'parried',
+        GuardBroken = 'guard_broken',
     },
 
-    -- Game phases
     GamePhase = {
         Hub = 'hub',
         Queueing = 'queueing',
@@ -32,7 +33,14 @@ local Enums = {
         Failed = 'failed',
     },
 
-    -- Weapon archetypes
+    QueueState = {
+        Waiting = 'waiting',
+        Allocating = 'allocating',
+        Teleporting = 'teleporting',
+        Expired = 'expired',
+        Closed = 'closed',
+    },
+
     WeaponArchetype = {
         Sword = 'sword',
         Axe = 'axe',
@@ -42,18 +50,18 @@ local Enums = {
         Bow = 'bow',
     },
 
-    -- Damage types
-    DamageType = {
-        Physical = 'physical',
-        Magic = 'magic',
-        True = 'true',
-    },
-
-    -- Save operations
     SaveOperation = {
         Save = 'save',
         Load = 'load',
-        Delete = 'delete',
+        Flush = 'flush',
+        Archive = 'archive',
+    },
+
+    CorruptionBand = {
+        Calm = 'calm',
+        Pressured = 'pressured',
+        Volatile = 'volatile',
+        Terminal = 'terminal',
     },
 }
 

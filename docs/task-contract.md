@@ -31,7 +31,7 @@ Goal:
 Fix repo OS lint failure without changing movement design.
 
 Allowed files:
-- src/client/Controllers/MovementController.client.luau
+- src/client/Controllers/MovementController.luau
 - docs/dev-workflow.md
 
 Do not modify:

@@ -1,68 +1,131 @@
 --[[
-	Trait definitions.
-	DO NOT put runtime state here.
+    Trait definitions aligned to the blueprint canon.
 ]]
+
+export type TraitCategory = 'doctrine' | 'instinct' | 'scar'
 
 export type TraitData = {
     id: string,
     name: string,
     tier: number,
+    category: TraitCategory,
     effect: string,
+    tags: { string },
+    incompatibleWith: { string },
+    corruptionTag: boolean,
+    effectHook: string,
 }
 
 local TraitConfig: { [string]: TraitData } = {
-    -- Tier 1 traits
-    vigorous = {
-        id = 'vigorous',
-        name = 'Vigorous',
+    iron_breath = {
+        id = 'iron_breath',
+        name = 'Iron Breath',
         tier = 1,
-        effect = '+10 Max Health',
+        category = 'instinct',
+        effect = 'Posture recovery resumes earlier after pressure.',
+        tags = { 'posture', 'discipline' },
+        incompatibleWith = {},
+        corruptionTag = false,
+        effectHook = 'postureRegenDelayMult',
     },
-    keen = {
-        id = 'keen',
-        name = 'Keen',
+    razor_memory = {
+        id = 'razor_memory',
+        name = 'Razor Memory',
         tier = 1,
-        effect = '+5% Attack Speed',
+        category = 'doctrine',
+        effect = 'Improves perfect parry reward but not window size.',
+        tags = { 'parry', 'tempo' },
+        incompatibleWith = {},
+        corruptionTag = false,
+        effectHook = 'postureRefundBonus',
     },
-    steadfast = {
-        id = 'steadfast',
-        name = 'Steadfast',
+    low_stance = {
+        id = 'low_stance',
+        name = 'Low Stance',
         tier = 1,
-        effect = '+5% Stagger Resistance',
+        category = 'instinct',
+        effect = 'Block release recovery is shorter; sprint entry is slower.',
+        tags = { 'block', 'movement' },
+        incompatibleWith = {},
+        corruptionTag = false,
+        effectHook = 'blockReleaseRecoveryMult',
     },
-
-    -- Tier 2 traits
-    brutal = {
-        id = 'brutal',
-        name = 'Brutal',
+    predator_step = {
+        id = 'predator_step',
+        name = 'Predator Step',
         tier = 2,
-        effect = '+15% Posture Damage',
+        category = 'instinct',
+        effect = 'Late-recovery dodge cancel costs less stamina.',
+        tags = { 'dodge', 'tempo' },
+        incompatibleWith = { 'anchor_heart' },
+        corruptionTag = false,
+        effectHook = 'dodgeStaminaRef',
     },
-    quick = {
-        id = 'quick',
-        name = 'Quick',
+    anchor_heart = {
+        id = 'anchor_heart',
+        name = 'Anchor Heart',
         tier = 2,
-        effect = '+0.1s Parry Window',
+        category = 'doctrine',
+        effect = 'Guard break threshold rises, but dodge cooldown grows.',
+        tags = { 'guard', 'discipline' },
+        incompatibleWith = { 'predator_step' },
+        corruptionTag = false,
+        effectHook = 'guardBreakThresholdBonus',
     },
-    resilient = {
-        id = 'resilient',
-        name = 'Resilient',
+    red_margin = {
+        id = 'red_margin',
+        name = 'Red Margin',
         tier = 2,
-        effect = '+5 Max Posture',
+        category = 'doctrine',
+        effect = 'Deals more posture pressure after a clean punish.',
+        tags = { 'pressure', 'posture' },
+        incompatibleWith = {},
+        corruptionTag = false,
+        effectHook = 'postureDamageOnNextAttack',
     },
-
-    -- Tier 3 traits
-    berserker = {
-        id = 'berserker',
-        name = 'Berserker',
+    grave_contract = {
+        id = 'grave_contract',
+        name = 'Grave Contract',
         tier = 3,
-        effect = '+20% Damage Below 30% HP',
+        category = 'scar',
+        effect = 'Corruption rewards increase, but death severity escalates faster.',
+        tags = { 'corruption', 'risk' },
+        incompatibleWith = { 'ashen_oath' },
+        corruptionTag = true,
+        effectHook = 'corruptionRewardMult',
     },
-    iron_will = {
-        id = 'iron_will',
-        name = 'Iron Will',
+    ashen_oath = {
+        id = 'ashen_oath',
+        name = 'Ashen Oath',
         tier = 3,
-        effect = 'Cannot be Staggered for 2s After Parry',
+        category = 'scar',
+        effect = 'Death escrow is gentler, but corruption gains are lower.',
+        tags = { 'death', 'discipline' },
+        incompatibleWith = { 'grave_contract' },
+        corruptionTag = true,
+        effectHook = 'escrowGraceBonus',
+    },
+    fracture_read = {
+        id = 'fracture_read',
+        name = 'Fracture Read',
+        tier = 3,
+        category = 'doctrine',
+        effect = 'Successful parries amplify the next punish window.',
+        tags = { 'parry', 'punish' },
+        incompatibleWith = {},
+        corruptionTag = false,
+        effectHook = 'postureBurstAfterParry',
+    },
+    night_hunger = {
+        id = 'night_hunger',
+        name = 'Night Hunger',
+        tier = 3,
+        category = 'scar',
+        effect = 'High corruption increases pressure output and incoming attrition.',
+        tags = { 'corruption', 'pressure' },
+        incompatibleWith = {},
+        corruptionTag = true,
+        effectHook = 'pressureOutputMult',
     },
 }
 

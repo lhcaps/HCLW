@@ -1,11 +1,18 @@
 {
-  "files.eol": "\n",
-  "editor.formatOnSave": true,
-  "[lua]": {
-    "editor.defaultFormatter": "JohnnyMorganz.stylua"
-  },
-  "[luau]": {
-    "editor.defaultFormatter": "JohnnyMorganz.stylua"
-  },
-  "luau-lsp.plugin.enabled": true
+    "files.eol": "\n",
+    "editor.formatOnSave": true,
+    "[lua]": {
+        "editor.defaultFormatter": "JohnnyMorganz.stylua"
+    },
+    "[luau]": {
+        "editor.defaultFormatter": "JohnnyMorganz.stylua"
+    },
+    "luau-lsp.plugin.enabled": true,
+    "luau-lsp.projectPath": "${workspaceFolder}/default.project.json",
+    "luau-lsp.sourcemap.enabled": true,
+    "luau-lsp.sourcemap.autogenerate": false,
+    "luau-lsp.sourcemap.rojoProjectFile": "default.project.json",
+    "luau-lsp.diagnostics.enabled": true,
+    "luau-lsp.diagnostics.unknownTypeWithoutAny": "none",
+    "luau-lsp.diagnostics.robloxTsLib": true
 }

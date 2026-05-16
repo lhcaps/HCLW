@@ -1,80 +1,125 @@
 --[[
-    MovementConfig - Dodge and movement system configuration.
+    MovementConfig - grounded locomotion, dodge, and traversal governance.
     All timing in seconds.
 ]]
 
 export type DodgeData = {
-    -- Timing phases
     startup: number,
+    feintStartup: number,
     iFrameWindow: number,
     travel: number,
     recovery: number,
     cooldown: number,
-
-    -- Stamina cost
     staminaCost: number,
-    -- Heavy weapon dodge costs more
     staminaCostHeavy: number,
-
-    -- Cancel windows (% of recovery phase)
     recoveryCancelOpenPercent: number,
-    -- Parry recovery -> dodge cancel opens at
     parryRecoveryCancelOpenPercent: number,
-
-    -- Movement
+    blockReleaseCancelWindow: number,
+    feintFollowWindow: number,
     distance: number,
     height: number,
+    momentumCarry: number,
+    rateLimitWindow: number,
+    maxAttemptsPerWindow: number,
+    cancelTokenMax: number,
+    cancelTokenRegenDelay: number,
+}
+
+export type AirDashData = {
+    duration: number,
+    speed: number,
+    staminaCost: number,
+    availablePerAirborne: number,
+    momentumCarry: number,
+}
+
+export type SlideData = {
+    duration: number,
+    speed: number,
+    staminaCost: number,
+    launchVelocity: number,
+    jumpForwardVelocity: number,
+    jumpVerticalVelocity: number,
+    momentumCarry: number,
+    jumpMomentumCarry: number,
+}
+
+export type TraversalGovernanceData = {
+    hardLockWhenTagged: boolean,
+    penaltyMultiplierWhenTagged: number,
+    parkourPenaltyMultiplier: number,
+    glidePenaltyMultiplier: number,
 }
 
 export type MovementConfig = {
-    -- Dodge settings
     dodge: DodgeData,
-
-    -- General movement
+    airDash: AirDashData,
+    slide: SlideData,
+    traversal: TraversalGovernanceData,
     walkSpeed: number,
     sprintSpeed: number,
+    crouchSpeed: number,
     strafeSpeed: number,
-
-    -- Sprint
+    jumpSquatDuration: number,
+    airborneGraceDuration: number,
     sprintStaminaCostPerSecond: number,
     sprintMinStaminaPercent: number,
-
-    -- Land recovery
     landRecoveryDuration: number,
 }
 
 local MovementConfig: MovementConfig = {
     dodge = {
-        -- Timing (light weapon baseline)
-        startup = 0.05,
-        iFrameWindow = 0.12,
-        travel = 0.21,
-        recovery = 0.19,
-        cooldown = 0.50,
-
-        -- Stamina costs
+        startup = 0.045,
+        feintStartup = 0.02,
+        iFrameWindow = 0.13,
+        travel = 0.22,
+        recovery = 0.17,
+        cooldown = 0.44,
         staminaCost = 18,
         staminaCostHeavy = 24,
-
-        -- Cancel windows
-        recoveryCancelOpenPercent = 0.40, -- Opens at 40% of recovery
-        parryRecoveryCancelOpenPercent = 0.50, -- Opens at 50% of parry recovery
-
-        -- Movement distance
-        distance = 6,
-        height = 2,
+        recoveryCancelOpenPercent = 0.40,
+        parryRecoveryCancelOpenPercent = 0.50,
+        blockReleaseCancelWindow = 0.12,
+        feintFollowWindow = 0.14,
+        distance = 7,
+        height = 0,
+        momentumCarry = 1.08,
+        rateLimitWindow = 1.0,
+        maxAttemptsPerWindow = 3,
+        cancelTokenMax = 1,
+        cancelTokenRegenDelay = 0.45,
     },
-
-    -- General movement speeds
+    airDash = {
+        duration = 0.20,
+        speed = 36,
+        staminaCost = 16,
+        availablePerAirborne = 1,
+        momentumCarry = 1.10,
+    },
+    slide = {
+        duration = 0.48,
+        speed = 20,
+        staminaCost = 14,
+        launchVelocity = 26,
+        jumpForwardVelocity = 28,
+        jumpVerticalVelocity = 34,
+        momentumCarry = 1.15,
+        jumpMomentumCarry = 1.10,
+    },
+    traversal = {
+        hardLockWhenTagged = true,
+        penaltyMultiplierWhenTagged = 2.5,
+        parkourPenaltyMultiplier = 2.0,
+        glidePenaltyMultiplier = 3.0,
+    },
     walkSpeed = 16,
     sprintSpeed = 22,
+    crouchSpeed = 10,
     strafeSpeed = 12,
-
-    -- Sprint settings
+    jumpSquatDuration = 0.08,
+    airborneGraceDuration = 0.04,
     sprintStaminaCostPerSecond = 8,
-    sprintMinStaminaPercent = 0.20, -- Need at least 20% stamina to sprint
-
-    -- Land recovery
+    sprintMinStaminaPercent = 0.20,
     landRecoveryDuration = 0.15,
 }
 

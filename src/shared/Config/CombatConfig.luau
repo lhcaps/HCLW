@@ -67,6 +67,27 @@ export type StaminaData = {
     blockCostPerSecond: number,
 }
 
+export type TempoData = {
+    maxTempo: number,
+    regenMinMultiplier: number,
+    regenMaxMultiplier: number,
+    regenDelayMaxMultiplier: number,
+    regenDelayMinMultiplier: number,
+    lightHitGain: number,
+    flourishGain: number,
+    defensiveGain: number,
+    movementGain: number,
+    ventCost: number,
+    ventStaminaRestore: number,
+    ventPostureFloorPercent: number,
+}
+
+export type AerialData = {
+    attackForwardVelocity: number,
+    downslamForwardVelocity: number,
+    downslamDownwardVelocity: number,
+}
+
 -- States that block dodge cancel initiation
 export type DodgeCancelBlockList = {
     -- Block cancel from attack active frame
@@ -98,6 +119,8 @@ export type CombatConfig = {
     stagger: StaggerData,
     guardBreak: GuardBreakData,
     stamina: StaminaData,
+    tempo: TempoData,
+    aerial: AerialData,
     dodgeCancel: DodgeCancelConfig,
 }
 
@@ -158,6 +181,27 @@ local CombatConfig: CombatConfig = {
         blockCostPerSecond = 2.0,
     },
 
+    tempo = {
+        maxTempo = 100,
+        regenMinMultiplier = 0.4,
+        regenMaxMultiplier = 1.85,
+        regenDelayMaxMultiplier = 1.45,
+        regenDelayMinMultiplier = 0.65,
+        lightHitGain = 8,
+        flourishGain = 16,
+        defensiveGain = 12,
+        movementGain = 5,
+        ventCost = 60,
+        ventStaminaRestore = 45,
+        ventPostureFloorPercent = 0.45,
+    },
+
+    aerial = {
+        attackForwardVelocity = 18,
+        downslamForwardVelocity = 10,
+        downslamDownwardVelocity = 52,
+    },
+
     -- Dodge cancel configuration
     dodgeCancel = {
         -- Cost to cancel parry recovery into dodge
@@ -178,3 +222,5 @@ local CombatConfig: CombatConfig = {
         },
     },
 }
+
+return CombatConfig

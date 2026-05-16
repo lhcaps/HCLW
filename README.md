@@ -45,12 +45,17 @@ mise run test
 mise run serve
 ```
 
-`mise run test` currently validates repo OS and workflow invariants only. Gameplay
-simulation coverage belongs to later waves after W1 freezes the architecture.
+`mise run test` runs repo smoke checks plus the deterministic regression suite
+for blueprint-aligned shared and adapter-backed server modules.
 
 ## Workflow Docs
 
 - [docs/dev-workflow.md](docs/dev-workflow.md)
+- [docs/combat-v2-spec.md](docs/combat-v2-spec.md)
+- [docs/movement-v2-spec.md](docs/movement-v2-spec.md)
+- [docs/refactor-map.md](docs/refactor-map.md)
+- [docs/v2-invariants.md](docs/v2-invariants.md)
+- [docs/test-strategy-v2.md](docs/test-strategy-v2.md)
 - [docs/task-contract.md](docs/task-contract.md)
 - [docs/pr-template.md](docs/pr-template.md)
 - [docs/review-checklist.md](docs/review-checklist.md)

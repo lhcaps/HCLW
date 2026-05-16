@@ -30,5 +30,5 @@ description = "Lint Luau source"
 run = "selene --allow-warnings src"
 
 [tasks.test]
-description = "Run repo OS and workflow smoke checks"
-run = "powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-repo-checks.ps1"
+description = "Run repo smoke checks and blueprint regression suite"
+run = "powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-all-tests.ps1"

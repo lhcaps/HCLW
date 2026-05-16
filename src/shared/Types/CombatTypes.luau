@@ -1,71 +1,100 @@
 --[[
-    Combat networking types.
-    All typed payloads for client <-> server combat communication.
-    Server authoritative: server validates all inputs.
+    Combat networking and simulation types aligned to the blueprint.
 ]]
 
-export type CombatInputType = 'attack' | 'parry' | 'dodge' | 'heavy_attack' | 'dodge_cancel'
+export type CombatInputType =
+    'attack'
+    | 'heavy_attack'
+    | 'air_attack'
+    | 'downslam'
+    | 'interact'
+    | 'carry_body'
+    | 'grip_body'
+    | 'vent'
+    | 'parry'
+    | 'dodge'
+    | 'dodge_cancel'
+    | 'feint'
+    | 'block'
+    | 'block_on'
+    | 'block_off'
 
--- Client sends this for every combat action
+export type CombatPhase =
+    'neutral'
+    | 'startup'
+    | 'preCommit'
+    | 'commit'
+    | 'active'
+    | 'recovery'
+    | 'lateRecovery'
+    | 'exit'
+
+export type CancelSource = 'attack' | 'parry' | 'block' | 'feint'
+
+export type ResolverOutcome =
+    'none'
+    | 'perfect_parry'
+    | 'parry'
+    | 'block'
+    | 'clean_evade'
+    | 'hit_taken'
+    | 'guard_break'
+    | 'stagger'
+
+export type RejectionReason =
+    'none'
+    | 'rate_limited'
+    | 'input_timeout'
+    | 'no_character'
+    | 'no_target'
+    | 'unknown_move'
+    | 'wrong_phase'
+    | 'illegal_source_state'
+    | 'invalid_target'
+    | 'invalid_context'
+    | 'cooldown'
+    | 'feint_lockout'
+    | 'feint_illegal_phase'
+    | 'feint_illegal_window'
+    | 'feint_no_move'
+    | 'feint_insufficient_stamina'
+    | 'move_queued'
+    | 'cancel_breaks_commitment'
+    | 'cancel_illegal_path'
+    | 'cancel_blocked_attack_active'
+    | 'cancel_blocked_guard_break'
+    | 'cancel_blocked_hard_stun'
+    | 'cancel_blocked_dodge_recovery'
+    | 'cancel_blocked_dodge_cooldown'
+    | 'cancel_insufficient_stamina'
+    | 'cancel_token_spent'
+    | 'insufficient_stamina'
+    | 'unknown_input'
+    | 'doctrine_violation'
+    | 'move_tag_denied'
+    | 'no_interaction_target'
+    | 'invalid_body_state'
+    | 'body_busy'
+    | 'insufficient_tempo'
+    | 'airborne_required'
+
+export type DefenseState = 'neutral' | 'parry' | 'block' | 'dodge' | 'staggered' | 'guardBroken'
+
 export type CombatInput = {
-    -- Identity
     playerId: string,
-
-    -- Sequence for reconciliation
     sequenceNumber: number,
-
-    -- Timestamp from client (for latency compensation)
     clientTimestamp: number,
-
-    -- Input type
     inputType: CombatInputType,
-
-    -- Attack inputs
     attackIndex: number?,
     comboStep: number?,
-
-    -- Parry inputs
     parryDirection: 'left' | 'right' | 'high' | 'low'?,
-
-    -- Dodge inputs
     dodgeDirection: 'forward' | 'backward' | 'left' | 'right'?,
-
-    -- Target
     targetId: string?,
-
-    -- Cancel context: if inputType == 'dodge_cancel'
-    cancelSource: 'attack' | 'parry' | 'block'?,
+    cancelSource: CancelSource?,
+    actionId: string?,
+    phaseHint: CombatPhase?,
+    clientCorrelationId: string?,
 }
-
--- Server response after processing input
-export type CombatInputResult = {
-    -- Echo back for reconciliation
-    sequenceNumber: number,
-    clientTimestamp: number,
-
-    -- Server timestamp when processed
-    serverTimestamp: number,
-
-    -- Result
-    accepted: boolean,
-    rejectedReason: string?,
-
-    -- Outcome (server authoritative)
-    outcome: CombatOutcome,
-
-    -- Effects (for VFX/SFX triggers)
-    effects: { CombatEffect },
-}
-
-export type CombatOutcome =
-    | 'none'
-    | 'hit'
-    | 'parried'
-    | 'blocked'
-    | 'dodged'
-    | 'missed'
-    | 'staggered'
-    | 'cancel_dodged'
 
 export type CombatEffect = {
     type: 'screen_shake'
@@ -74,32 +103,50 @@ export type CombatEffect = {
         | 'stagger'
         | 'invuln_flash'
         | 'cancel_rejected'
-        | 'cancel_accepted',
+        | 'cancel_accepted'
+        | 'guard_break'
+        | 'combat_tag_refresh',
     intensity: number,
     durationSeconds: number,
 }
 
--- Rejection reasons for dodge cancel
-export type DodgeCancelRejectionReason =
-    | 'cancel_blocked_attack_active'
-    | 'cancel_blocked_guard_break'
-    | 'cancel_blocked_hard_stun'
-    | 'cancel_blocked_dodge_recovery'
-    | 'cancel_blocked_dodge_cooldown'
-    | 'cancel_insufficient_stamina'
-    | 'cancel_recovery_not_open'
-    | 'cancel_weapon_forbids'
-    | 'cancel_no_attack_to_cancel'
+export type PostureDelta = {
+    attacker: number,
+    defender: number,
+}
 
--- Server -> Client: Game state updates
+export type TraceSummary = {
+    sequenceNumber: number,
+    clientTimestamp: number,
+    serverTimestamp: number,
+    correlationId: string,
+    rejectionReason: string?,
+    markerId: string?,
+}
+
+export type CombatInputResult = {
+    sequenceNumber: number,
+    clientTimestamp: number,
+    serverTimestamp: number,
+    accepted: boolean,
+    rejectedReason: RejectionReason?,
+    outcome: string,
+    resolverOutcome: ResolverOutcome?,
+    correlationId: string?,
+    resultingPhase: CombatPhase?,
+    sourceState: CombatPhase?,
+    markerId: string?,
+    postureDelta: PostureDelta?,
+    damageDelta: number?,
+    guardBreakApplied: boolean?,
+    staggerApplied: boolean?,
+    effects: { CombatEffect },
+    traceSummary: TraceSummary?,
+}
+
 export type CombatStateUpdate = {
-    -- Who this update is for
     playerId: string,
-
-    -- Current combat state snapshot
     characters: { CharacterCombatState },
-
-    -- Events that happened since last update
     events: { CombatEvent },
 }
 
@@ -109,32 +156,36 @@ export type CharacterCombatState = {
     maxHealth: number,
     posture: number,
     maxPosture: number,
+    combatPhase: CombatPhase?,
+    defenseState: DefenseState?,
     isStaggered: boolean,
     isParrying: boolean,
     isDodging: boolean,
+    isTagged: boolean?,
     position: Vector3,
     facingDirection: Vector3,
 }
 
 export type CombatEvent = {
-    eventType: 'damage_dealt' | 'damage_taken' | 'parry_landed' | 'parry_received' | 'dodge_used',
+    eventType: string,
     timestamp: number,
+    correlationId: string?,
     sourceId: string,
     targetId: string,
     data: { [string]: any },
 }
 
--- Rate limit tracking (server-side only, not networked)
 export type RateLimitEntry = {
     lastInputTime: number,
     inputCount: number,
     firstInputTime: number,
+    anomalyScore: number?,
 }
 
--- Input validation result
 export type InputValidationResult = {
     valid: boolean,
     reason: string?,
+    correlationId: string?,
 }
 
 return nil

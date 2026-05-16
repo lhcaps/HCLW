@@ -1,2 +1,3 @@
--- Server matchmaking systems placeholder.
-return {}
+return {
+    MatchmakingService = require(script.MatchmakingService),
+}
